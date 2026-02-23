@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazar Leo - Sistema de Gestión</title>
+    <link rel="stylesheet" href="Estilo.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Pantalla de Login -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="login-box animate__animated animate__fadeIn">
+                    <div class="login-icon">
+                        <span class="material-icons">store</span>
+                    </div>
+                    <h1>Bazar Leo</h1>
+                    <p class="subtitle">Gestión de tu negocio</p>
+                    
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label>Correo electrónico</label>
+                            <div class="input-wrapper">
+                                <span class="material-icons">email</span>
+                                <input type="email" id="email" placeholder="tu@email.com" value="usuario@demo.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Contraseña</label>
+                            <div class="input-wrapper">
+                                <span class="material-icons">lock</span>
+                                <input type="password" id="password" placeholder="********" value="123456" required>
+                                <span class="toggle-password">visibility_off</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-login">
+                            <span class="material-icons">login</span>
+                            Iniciar Sesión
+                        </button>
+                    </form>
+                    
+                    <div class="login-footer">
+                        <a href="#" id="forgot-password">¿Olvidaste tu contraseña? <span>Recuperar</span></a>
+                    </div>
+                    
+                    <div class="register-link">
+                        <p>¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+                    </div>
+                    
+                    <div class="demo-credentials">
+                        <div class="demo-item user">
+                            <span class="dot"></span>
+                            <span>usuarioprueba@gmail.com / 123456</span>
+                        </div>
+                        <div class="demo-item admin">
+                            <span class="dot"></span>
+                            <span>admin@hotmail.com / 123456</span>
+                        </div>
+                    </div>
+                    
+                    <div class="updating">
+                        <span class="material-icons spinning">sync</span>
+                        Actualizando...
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pantalla de Registro -->
+        <div id="register-screen" class="screen">
+            <div class="login-container">
+                <div class="login-box animate__animated animate__fadeIn">
+                    <div class="login-icon">
+                        <span class="material-icons">person_add</span>
+                    </div>
+                    <h2>Crear Cuenta</h2>
+                    <p class="subtitle">Únete a Bazar Leo</p>
+                    
+                    <form id="register-form">
+                        <div class="input-group">
+                            <label>Nombre completo</label>
+                            <div class="input-wrapper">
+                                <span class="material-icons">person</span>
+                                <input type="text" id="reg-name" placeholder="Juan Pérez" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Correo electrónico</label>
+                            <div class="input-wrapper">
+                                <span class="material-icons">email</span>
+                                <input type="email" id="reg-email" placeholder="tu@email.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Contraseña</label>
+                            <div class="input-wrapper">
+                                <span class="material-icons">lock</span>
+                                <input type="password" id="reg-password" placeholder="********" required>
+                                <span class="toggle-password">visibility_off</span>
+                            </div>
+                        </div>
+                        
+                        <div class="terms">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">Acepto los términos y condiciones</label>
+                        </div>
+                        
+                        <button type="submit" class="btn-login">
+                            <span class="material-icons">how_to_reg</span>
+                            Registrarse
+                        </button>
+                    </form>
+                    
+                    <div class="login-footer">
+                        <a href="#" id="show-login">← Volver al inicio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pantalla Principal -->
+        <div id="main-screen" class="screen">
+            <!-- Barra de navegación superior -->
+            <header class="main-header" id="main-header">
+                <div class="logo">
+                    <span class="material-icons logo-icon">store</span>
+                    <h2 class="logo-text">Bazar Leo</h2>
+                </div>
+                
+                <div class="header-search" id="header-search">
+                    <span class="material-icons">search</span>
+                    <input type="text" placeholder="Buscar productos, ventas...">
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">Usuario</span>
+                        <span class="user-role" id="user-role">Rol</span>
+                    </div>
+                    <div class="user-avatar" id="user-avatar">
+                        <span class="material-icons">account_circle</span>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <button id="logout-btn" class="btn-icon" title="Cerrar sesión">
+                        <span class="material-icons">logout</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Contenido principal -->
+            <div class="main-content">
+                <!-- Sidebar de navegación -->
+                <nav class="sidebar" id="sidebar">
+                    <ul>
+                        <li class="nav-item active" data-view="inicio">
+                            <span class="material-icons">dashboard</span>
+                            <span>Dashboard</span>
+                            <span class="nav-badge" id="nav-badge-inicio"></span>
+                        </li>
+                        <li class="nav-item" data-view="ventas">
+                            <span class="material-icons">point_of_sale</span>
+                            <span>Punto de Venta</span>
+                            <span class="nav-badge" id="nav-badge-ventas">3</span>
+                        </li>
+                        <li class="nav-item" data-view="banco">
+                            <span class="material-icons">account_balance</span>
+                            <span>Servicios Bancarios</span>
+                            <span class="nav-badge" id="nav-badge-banco"></span>
+                        </li>
+                        <li class="nav-item admin-only" data-view="inventario">
+                            <span class="material-icons">inventory</span>
+                            <span>Inventario</span>
+                            <span class="nav-badge warning" id="nav-badge-inventario">5</span>
+                        </li>
+                        <li class="nav-item admin-only" data-view="reportes">
+                            <span class="material-icons">analytics</span>
+                            <span>Analytics</span>
+                            <span class="nav-badge"></span>
+                        </li>
+                    </ul>
+                    
+                    <div class="sidebar-footer">
+                        <div class="system-status">
+                            <span class="material-icons">wifi</span>
+                            <span>En línea</span>
+                        </div>
+                        <div class="version">v2.0.0</div>
+                    </div>
+                </nav>
+                
+                <!-- Paneles de vistas -->
+                <div class="view-container">
+                    <!-- DASHBOARD USUARIO -->
+                    <div id="view-inicio-usuario" class="view usuario-view">
+                        <!-- Hero Banner -->
+                        <div class="hero-banner user-banner animate__animated animate__fadeIn">
+                            <div class="hero-content">
+                                <div class="welcome-message">
+                                    <span class="greeting">¡Hola,</span>
+                                    <span class="username" id="user-display-name">Jorge</span>
+                                    <span class="wave-emoji">👋</span>
+                                </div>
+                                <p class="hero-subtitle">Descubre las mejores ofertas de hoy</p>
+                                
+                                <div class="promo-counter">
+                                    <div class="promo-item">
+                                        <span class="promo-value">-15%</span>
+                                        <span class="promo-label">Bebidas</span>
+                                    </div>
+                                    <div class="promo-item">
+                                        <span class="promo-value">2x1</span>
+                                        <span class="promo-label">Snacks</span>
+                                    </div>
+                                    <div class="promo-item">
+                                        <span class="promo-value">-20%</span>
+                                        <span class="promo-label">Helados</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="hero-stats">
+                                <div class="hero-stat">
+                                    <span class="stat-icon">🏷️</span>
+                                    <div>
+                                        <span class="stat-value">24</span>
+                                        <span class="stat-label">Ofertas</span>
+                                    </div>
+                                </div>
+                                <div class="hero-stat">
+                                    <span class="stat-icon">⭐</span>
+                                    <div>
+                                        <span class="stat-value">156</span>
+                                        <span class="stat-label">Puntos</span>
+                                    </div>
+                                </div>
+                                <div class="hero-stat">
+                                    <span class="stat-icon">🎁</span>
+                                    <div>
+                                        <span class="stat-value">3</span>
+                                        <span class="stat-label">Premios</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slider de Categorías -->
+                        <div class="categories-slider">
+                            <div class="slider-header">
+                                <h3>Categorías</h3>
+                                <button class="slider-control prev" onclick="slideCategories('prev')">‹</button>
+                                <button class="slider-control next" onclick="slideCategories('next')">›</button>
+                            </div>
+                            <div class="categories-track" id="categories-track">
+                                <div class="category-card" onclick="filterByCategory('bebidas')" style="background: linear-gradient(135deg, #4CAF50, #2E7D32);">
+                                    <span class="category-emoji">🥤</span>
+                                    <span class="category-name">Bebidas</span>
+                                    <span class="category-count">24 prod.</span>
+                                </div>
+                                <div class="category-card" onclick="filterByCategory('snacks')" style="background: linear-gradient(135deg, #FF9800, #F57C00);">
+                                    <span class="category-emoji">🍿</span>
+                                    <span class="category-name">Snacks</span>
+                                    <span class="category-count">18 prod.</span>
+                                </div>
+                                <div class="category-card" onclick="filterByCategory('higiene')" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
+                                    <span class="category-emoji">🧼</span>
+                                    <span class="category-name">Higiene</span>
+                                    <span class="category-count">12 prod.</span>
+                                </div>
+                                <div class="category-card" onclick="filterByCategory('dulces')" style="background: linear-gradient(135deg, #9C27B0, #7B1FA2);">
+                                    <span class="category-emoji">🍬</span>
+                                    <span class="category-name">Dulces</span>
+                                    <span class="category-count">15 prod.</span>
+                                </div>
+                                <div class="category-card" onclick="filterByCategory('helados')" style="background: linear-gradient(135deg, #00BCD4, #0097A7);">
+                                    <span class="category-emoji">🍦</span>
+                                    <span class="category-name">Helados</span>
+                                    <span class="category-count">8 prod.</span>
+                                </div>
+                                <div class="category-card" onclick="filterByCategory('bebidas')" style="background: linear-gradient(135deg, #4CAF50, #2E7D32);">
+                                    <span class="category-emoji">🧃</span>
+                                    <span class="category-name">Jugos</span>
+                                    <span class="category-count">10 prod.</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Ofertas Flash -->
+                        <div class="flash-offers">
+                            <div class="flash-header">
+                                <h3>⚡ Ofertas Flash</h3>
+                                <div class="flash-timer" id="flash-timer">
+                                    <span class="timer-label">Terminan en:</span>
+                                    <div class="timer-digits">
+                                        <span class="hours">02</span>:<span class="minutes">44</span>:<span class="seconds">10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="offers-grid">
+                                <div class="flash-card" onclick="addToCart(1)">
+                                    <div class="flash-badge">-25%</div>
+                                    <div class="product-image">🥤</div>
+                                    <h4>Coca Cola 2L</h4>
+                                    <div class="pricing">
+                                        <span class="old-price">$2.50</span>
+                                        <span class="flash-price">$1.87</span>
+                                    </div>
+                                    <button class="flash-buy">Comprar</button>
+                                </div>
+                                
+                                <div class="flash-card" onclick="addToCart(4)">
+                                    <div class="flash-badge">2x1</div>
+                                    <div class="product-image">🍿</div>
+                                    <h4>Doritos Nacho</h4>
+                                    <div class="pricing">
+                                        <span class="old-price">$1.75</span>
+                                        <span class="flash-price">$0.87 <small>c/u</small></span>
+                                    </div>
+                                    <button class="flash-buy">Comprar</button>
+                                </div>
+                                
+                                <div class="flash-card" onclick="addToCart(6)">
+                                    <div class="flash-badge">-30%</div>
+                                    <div class="product-image">🍦</div>
+                                    <h4>Helado Pingüino</h4>
+                                    <div class="pricing">
+                                        <span class="old-price">$0.75</span>
+                                        <span class="flash-price">$0.52</span>
+                                    </div>
+                                    <button class="flash-buy">Comprar</button>
+                                </div>
+                                
+                                <div class="flash-card" onclick="addToCart(8)">
+                                    <div class="flash-badge">-34%</div>
+                                    <div class="product-image">🍫</div>
+                                    <h4>Snickers</h4>
+                                    <div class="pricing">
+                                        <span class="old-price">$0.85</span>
+                                        <span class="flash-price">$0.56 <small>c/u</small></span>
+                                    </div>
+                                    <button class="flash-buy">Comprar</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recomendados para ti -->
+                        <div class="recommended-section">
+                            <h3>🎯 Recomendados para ti</h3>
+                            <div class="recommended-grid" id="recommended-grid"></div>
+                        </div>
+                        
+                        <!-- Banner Bancario -->
+                        <div class="banking-highlight" onclick="showView('banco')">
+                            <span class="material-icons banking-icon">account_balance</span>
+                            <div>
+                                <h4>Corresponsal Bancario</h4>
+                                <p>Depósitos y retiros - Banco Pichincha · Guayaquil</p>
+                            </div>
+                            <span class="commission-badge">Comisión desde $0.50</span>
+                            <button>Ir</button>
+                        </div>
+                        
+                        <!-- Historial de Compras -->
+                        <div class="recent-purchases">
+                            <h3>📦 Tus últimas compras</h3>
+                            <div class="purchases-list" id="user-recent-purchases">
+                                <div class="purchase-item">
+                                    <span class="purchase-date">Hoy, 10:30</span>
+                                    <span class="purchase-products">Coca Cola, Doritos</span>
+                                    <span class="purchase-total">$4.25</span>
+                                    <span class="purchase-status delivered">Entregado</span>
+                                </div>
+                                <div class="purchase-item">
+                                    <span class="purchase-date">Ayer, 18:15</span>
+                                    <span class="purchase-products">Jabón Lux, Pasta Dental</span>
+                                    <span class="purchase-total">$3.50</span>
+                                    <span class="purchase-status delivered">Entregado</span>
+                                </div>
+                                <div class="purchase-item">
+                                    <span class="purchase-date">23 Feb, 09:45</span>
+                                    <span class="purchase-products">Helado x3, Snickers</span>
+                                    <span class="purchase-total">$2.85</span>
+                                    <span class="purchase-status delivered">Entregado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- DASHBOARD ADMIN -->
+                    <div id="view-inicio-admin" class="view admin-view">
+                        <!-- Header Admin -->
+                        <div class="admin-header">
+                            <div class="header-title">
+                                <h2>Analytics Dashboard</h2>
+                                <p class="last-update">Última actualización: <span id="last-update">hace 5 min</span></p>
+                            </div>
+                            <div class="date-range">
+                                <button class="range-btn active" data-range="today">Hoy</button>
+                                <button class="range-btn" data-range="week">Semana</button>
+                                <button class="range-btn" data-range="month">Mes</button>
+                            </div>
+                        </div>
+                        
+                        <!-- KPI Cards -->
+                        <div class="kpi-grid">
+                            <div class="kpi-card" id="kpi-ventas">
+                                <div class="kpi-icon">💰</div>
+                                <div class="kpi-content">
+                                    <span class="kpi-label">Ventas Hoy</span>
+                                    <div class="kpi-value-container">
+                                        <span class="kpi-value" id="kpi-ventas-valor">$1,247.50</span>
+                                        <span class="kpi-trend positive">▲ +12.5%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="kpi-card" id="kpi-transacciones">
+                                <div class="kpi-icon">🔄</div>
+                                <div class="kpi-content">
+                                    <span class="kpi-label">Transacciones</span>
+                                    <div class="kpi-value-container">
+                                        <span class="kpi-value" id="kpi-transacciones-valor">156</span>
+                                        <span class="kpi-trend positive">▲ +8.3%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="kpi-card" id="kpi-clientes">
+                                <div class="kpi-icon">👥</div>
+                                <div class="kpi-content">
+                                    <span class="kpi-label">Clientes</span>
+                                    <div class="kpi-value-container">
+                                        <span class="kpi-value" id="kpi-clientes-valor">89</span>
+                                        <span class="kpi-trend positive">▲ +15.2%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="kpi-card" id="kpi-stock">
+                                <div class="kpi-icon">📦</div>
+                                <div class="kpi-content">
+                                    <span class="kpi-label">Stock Crítico</span>
+                                    <div class="kpi-value-container">
+                                        <span class="kpi-value" id="kpi-stock-valor">5</span>
+                                        <span class="kpi-trend negative">▼ -2</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Gráficos -->
+                        <div class="charts-grid">
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Ventas por Hora</h3>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="ventas-chart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Top Productos</h3>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="top-products-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Alertas de Stock -->
+                        <div class="data-card">
+                            <div class="data-header">
+                                <h3>Alertas de Stock</h3>
+                                <button class="view-all" onclick="showView('inventario')">Gestionar →</button>
+                            </div>
+                            <div class="stock-alerts-list" id="stock-alerts-list"></div>
+                        </div>
+                        
+                        <!-- Ventas Recientes -->
+                        <div class="recent-sales">
+                            <h3>Ventas Recientes</h3>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Hora</th>
+                                        <th>Monto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-recent-sales">
+                                    <tr>
+                                        <td>Coca Cola 2L</td>
+                                        <td>10:30 AM</td>
+                                        <td>$2.50</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Doritos Nacho</td>
+                                        <td>10:15 AM</td>
+                                        <td>$1.75</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- VISTA VENTAS (CORREGIDA) -->
+                    <div id="view-ventas" class="view">
+                        <div class="ventas-header">
+                            <h2>Punto de Venta</h2>
+                            <div class="cart-icon" onclick="toggleCart()">
+                                <span class="material-icons">shopping_cart</span>
+                                <span class="cart-count" id="cart-count">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="ventas-container">
+                            <!-- Panel de productos -->
+                            <div class="productos-panel">
+                                <div class="search-bar">
+                                    <span class="material-icons">search</span>
+                                    <input type="text" id="search-product" placeholder="Buscar producto...">
+                                </div>
+                                
+                                <div class="categories">
+                                    <button class="category-btn active" data-category="all">Todos</button>
+                                    <button class="category-btn" data-category="bebidas">🥤 Bebidas</button>
+                                    <button class="category-btn" data-category="snacks">🍿 Snacks</button>
+                                    <button class="category-btn" data-category="higiene">🧼 Higiene</button>
+                                    <button class="category-btn" data-category="dulces">🍬 Dulces</button>
+                                    <button class="category-btn" data-category="helados">🍦 Helados</button>
+                                </div>
+                                
+                                <!-- Grid de productos mejorado -->
+                                <div class="products-grid" id="products-grid"></div>
+                            </div>
+                            
+                            <!-- Panel de carrito mejorado -->
+                            <div class="cart-panel" id="cart-panel">
+                                <div class="cart-header">
+                                    <h3>Carrito</h3>
+                                    <span class="material-icons close-cart" onclick="toggleCart()">close</span>
+                                </div>
+                                
+                                <div class="cart-items" id="cart-items">
+                                    <div class="empty-cart">
+                                        <span class="material-icons">shopping_cart</span>
+                                        <p>Tu carrito está vacío</p>
+                                        <small>Agrega productos para comenzar</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="cart-summary" id="cart-summary" style="display: none;">
+                                    <div class="summary-row">
+                                        <span>Subtotal:</span>
+                                        <span class="summary-value" id="cart-subtotal">$0.00</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span>IVA 15%:</span>
+                                        <span class="summary-value" id="cart-iva">$0.00</span>
+                                    </div>
+                                    <div class="summary-row total">
+                                        <span>Total:</span>
+                                        <span class="summary-value" id="cart-total">$0.00</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn-checkout" id="checkout-btn" disabled>
+                                    <span class="material-icons">payment</span>
+                                    Pagar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Vista Banco -->
+                    <div id="view-banco" class="view">
+                        <h2>Servicios Bancarios</h2>
+                        
+                        <div class="banking-summary">
+                            <div class="summary-card">
+                                <span class="material-icons">account_balance</span>
+                                <div>
+                                    <span>Comisiones hoy</span>
+                                    <strong id="comisiones-dia">$2.00</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-form">
+                            <h3>Nueva Operación</h3>
+                            
+                            <div class="bank-type">
+                                <label class="type-option">
+                                    <input type="radio" name="tipo" value="deposito" checked>
+                                    <span class="material-icons">call_received</span>
+                                    Depósito (+$0.50)
+                                </label>
+                                <label class="type-option">
+                                    <input type="radio" name="tipo" value="retiro">
+                                    <span class="material-icons">call_made</span>
+                                    Retiro (+$1.00)
+                                </label>
+                            </div>
+                            
+                            <div class="bank-selector">
+                                <label class="bank-option">
+                                    <input type="radio" name="banco" value="pichincha" checked>
+                                    <span class="bank-logo">🏦</span>
+                                    Banco Pichincha
+                                </label>
+                                <label class="bank-option">
+                                    <input type="radio" name="banco" value="guayaquil">
+                                    <span class="bank-logo">🏛️</span>
+                                    Banco Guayaquil
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Cliente</label>
+                                <input type="text" id="cliente-nombre" placeholder="Nombre del cliente">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Monto</label>
+                                <input type="number" id="monto-operacion" min="0" step="0.01" value="10.00">
+                            </div>
+                            
+                            <div class="preview">
+                                <div>
+                                    <span>Monto:</span>
+                                    <span id="preview-monto">$10.00</span>
+                                </div>
+                                <div>
+                                    <span>Comisión:</span>
+                                    <span id="preview-comision">+$0.50</span>
+                                </div>
+                                <div class="total">
+                                    <span>Total:</span>
+                                    <span id="preview-total">$10.50</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-bank" id="procesar-banco">
+                                <span class="material-icons">check_circle</span>
+                                Procesar
+                            </button>
+                        </div>
+                        
+                        <div class="recent-list" id="operations-list"></div>
+                    </div>
+                    
+                    <!-- Vista Inventario -->
+                    <div id="view-inventario" class="view">
+                        <div class="inventory-header">
+                            <h2>Inventario</h2>
+                            <button class="btn-admin" id="add-product-btn">
+                                <span class="material-icons">add</span>
+                                Nuevo Producto
+                            </button>
+                        </div>
+                        
+                        <div class="stock-alert" id="stock-alert">
+                            <span class="material-icons">warning</span>
+                            <span id="stock-bajo-count">5 productos bajos</span>
+                        </div>
+                        
+                        <div class="inventory-controls">
+                            <div class="search-wrapper">
+                                <span class="material-icons">search</span>
+                                <input type="text" id="search-inventory" placeholder="Buscar producto...">
+                            </div>
+                            <label class="filter-label">
+                                <input type="checkbox" id="show-low-stock"> Mostrar solo stock bajo
+                            </label>
+                        </div>
+                        
+                        <div class="inventory-grid" id="inventory-grid"></div>
+                    </div>
+                    
+                    <!-- Vista Reportes -->
+                    <div id="view-reportes" class="view">
+                        <h2>Reportes</h2>
+                        
+                        <div class="period-selector">
+                            <button class="period-btn active" data-period="week">Semana</button>
+                            <button class="period-btn" data-period="month">Mes</button>
+                            <button class="period-btn" data-period="year">Año</button>
+                        </div>
+                        
+                        <div class="report-stats">
+                            <div class="stat">
+                                <span>Ventas</span>
+                                <strong id="report-ventas">$1,324.25</strong>
+                            </div>
+                            <div class="stat">
+                                <span>Ganancia</span>
+                                <strong id="report-ganancia">$423.75</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="top-products">
+                            <h3>Más Vendidos</h3>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Cantidad</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="top-products-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Pago -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Método de Pago</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="payment-tabs">
+                    <button class="payment-tab active" data-method="transferencia">Transferencia</button>
+                    <button class="payment-tab" data-method="tarjeta">Tarjeta</button>
+                </div>
+                
+                <div id="transferencia-form" class="payment-form active">
+                    <div class="bank-info">
+                        <h4>Banco Pichincha</h4>
+                        <div class="info-row"><span>Tipo:</span> <strong>Ahorros</strong></div>
+                        <div class="info-row"><span>Cuenta:</span> <strong>210-1234567-8</strong></div>
+                        <div class="info-row"><span>Cédula:</span> <strong>1712345678</strong></div>
+                        <div class="info-row"><span>Titular:</span> <strong>Bazar Leo</strong></div>
+                    </div>
+                    
+                    <div class="bank-info">
+                        <h4>Banco Guayaquil</h4>
+                        <div class="info-row"><span>Tipo:</span> <strong>Corriente</strong></div>
+                        <div class="info-row"><span>Cuenta:</span> <strong>345-9876543-2</strong></div>
+                        <div class="info-row"><span>Cédula:</span> <strong>1798765432</strong></div>
+                        <div class="info-row"><span>Titular:</span> <strong>Bazar Leo</strong></div>
+                    </div>
+                    
+                    <div class="payment-note">
+                        <span class="material-icons">info</span>
+                        <p>Realiza la transferencia y confirma</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>N° Referencia</label>
+                        <input type="text" id="referencia" placeholder="Ej: 123456789">
+                    </div>
+                </div>
+                
+                <div id="tarjeta-form" class="payment-form">
+                    <div class="card-type">
+                        <label class="card-option">
+                            <input type="radio" name="card-type" value="debito" checked>
+                            <span class="material-icons">credit_card</span>
+                            Débito
+                        </label>
+                        <label class="card-option">
+                            <input type="radio" name="card-type" value="credito">
+                            <span class="material-icons">payment</span>
+                            Crédito
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Número</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expira</label>
+                            <input type="text" id="card-expiry" placeholder="MM/AA">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" id="card-cvv" placeholder="123">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Titular</label>
+                        <input type="text" id="card-name" placeholder="Como en la tarjeta">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Cédula</label>
+                        <input type="text" id="card-id" placeholder="1234567890">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="card-email" placeholder="correo@ejemplo.com">
+                    </div>
+                    
+                    <div class="installments" id="installments-field">
+                        <label>Cuotas</label>
+                        <select id="installments-select">
+                            <option value="1">1 cuota (sin interés)</option>
+                            <option value="3">3 cuotas</option>
+                            <option value="6">6 cuotas</option>
+                            <option value="12">12 cuotas</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="payment-summary">
+                    <h4>Resumen</h4>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="payment-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>IVA 15%:</span>
+                        <span id="payment-iva">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="payment-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-payment">Cancelar</button>
+                <button class="btn-primary" id="confirm-payment">Confirmar Pago</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Nuevo Producto -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nuevo Producto</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="product-form">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="product-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="product-category">
+                            <option value="bebidas">Bebidas</option>
+                            <option value="snacks">Snacks</option>
+                            <option value="higiene">Higiene</option>
+                            <option value="dulces">Dulces</option>
+                            <option value="helados">Helados</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stock</label>
+                            <input type="number" id="product-stock" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Mín</label>
+                            <input type="number" id="product-min-stock" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Costo</label>
+                            <input type="number" id="product-cost" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio</label>
+                            <input type="number" id="product-price" step="0.01" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-product">Cancelar</button>
+                <button class="btn-primary" id="save-product">Guardar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
